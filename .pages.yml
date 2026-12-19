@@ -9,7 +9,7 @@ content:
     path: data.json
     fields:
       - name: hero
-        label: القسم الرئيسي (أعلى الصفحة)
+        label: القسم الرئيسي
         type: object
         fields:
           - name: image
@@ -25,17 +25,18 @@ content:
             label: النص الوصفي
             type: text
       - name: updates
-        label: قسم تحديثات قطاع غزة (البطاقات الثلاث)
-        type: list
+        label: قسم تحديثات قطاع غزة
+        type: object
+        list: true
         fields:
           - name: tag
-            label: شارة البطاقة (مثل: إحصائية عاجلة)
+            label: شارة البطاقة
             type: string
           - name: number
-            label: الرقم الكبير (مثل: 130,000+)
+            label: الرقم الكبير
             type: string
           - name: label
-            label: وصف الرقم (مثل: خيمة متضررة)
+            label: وصف الرقم
             type: string
           - name: date_source
             label: التاريخ والمصدر
