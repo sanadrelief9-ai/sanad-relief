@@ -1040,7 +1040,49 @@
         }, { passive: true });
         scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
       }
-    });
-  </script>
+         <script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const response = await fetch('/data.json?v=' + new Date().getTime());
+    if (!response.ok) return;
+    const data = await response.json();
 
+    // 1. تحديث القسم الرئيسي (أعلى الصفحة)
+    if (data.hero) {
+      const heroSection = document.querySelector('#hero, header + section, section:first-of-type');
+      if (heroSection && data.hero.image) {
+        const heroImg = heroSection.querySelector('img');
+        if (heroImg) {
+          heroImg.src = data.hero.image;
+        } else {
+          heroSection.style.backgroundImage = `url('${data.hero.image}')`;
+        }
+      }
+
+      const h1 = document.querySelector('h1');
+      if (h1 && data.hero.title) h1.textContent = data.hero.title;
+
+      const heroDesc = h1 ? h1.parentElement.querySelector('p') : null;
+      if (heroDesc && data.hero.subtitle) heroDesc.textContent = data.hero.subtitle;
+    }
+
+    // 2. تحديث بطاقات التحديثات الثلاث (إن وُجدت بمعرّفات)
+    if (data.updates && Array.isArray(data.updates)) {
+      data.updates.forEach((item, index) => {
+        const card = document.getElementById(`update-card-${index}`);
+        if (!card) return;
+        if (card.querySelector('.tag')) card.querySelector('.tag').textContent = item.tag;
+        if (card.querySelector('.number')) card.querySelector('.number').textContent = item.number;
+        if (card.querySelector('.label')) card.querySelector('.label').textContent = item.label;
+        if (card.querySelector('.date-source')) card.querySelector('.date-source').textContent = item.date_source;
+        if (card.querySelector('.title')) card.querySelector('.title').textContent = item.title;
+        if (card.querySelector('.description')) card.querySelector('.description').textContent = item.description;
+        if (card.querySelector('.link-text')) card.querySelector('.link-text').textContent = item.link_text;
+      });
+    }
+  } catch (error) {
+    console.error("Error loading data.json:", error);
+  }
+});
+</script>
 </body></html>
