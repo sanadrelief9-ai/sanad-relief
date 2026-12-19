@@ -1083,6 +1083,74 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (error) {
     console.error("Error loading data.json:", error);
   }
+     <script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const response = await fetch('/data.json?v=' + new Date().getTime());
+    if (!response.ok) return;
+    const data = await response.json();
+
+    // 1. تحديث صورة الغلاف الرئيسية ونصوص القسم العلوي
+    if (data.hero) {
+      const heroEl = document.querySelector('.hero-static');
+      if (heroEl && data.hero.image) {
+        heroEl.style.backgroundImage = `url('${data.hero.image}')`;
+      }
+
+      const h1 = document.querySelector('h1');
+      if (h1) {
+        if (data.hero.title) h1.textContent = data.hero.title;
+        // تحديث الشريط العلوي الصغير فوق العنوان
+        const badgeEl = h1.previousElementSibling;
+        if (badgeEl && data.hero.badge) {
+          const span = badgeEl.querySelector('span:last-child') || badgeEl;
+          span.textContent = data.hero.badge;
+        }
+        // تحديث النص الوصفي تحت العنوان
+        const descEl = h1.nextElementSibling;
+        if (descEl && data.hero.subtitle) {
+          descEl.textContent = data.hero.subtitle;
+        }
+      }
+    }
+
+    // 2. تحديث قسم تحديثات قطاع غزة (البطاقات الثلاث) تلقائياً
+    if (data.updates && Array.isArray(data.updates)) {
+      const allH2 = Array.from(document.querySelectorAll('h2'));
+      const updatesHeading = allH2.find(el => el.textContent.includes('شتاء قاسٍ يضرب مخيمات النزوح'));
+      if (updatesHeading) {
+        const section = updatesHeading.closest('section');
+        if (section) {
+          const cards = section.querySelectorAll('.grid > div');
+          cards.forEach((card, index) => {
+            const item = data.updates[index];
+            if (!item) return;
+
+            const h3 = card.querySelector('h3');
+            if (h3 && item.title) h3.textContent = item.title;
+
+            const p = card.querySelector('p');
+            if (p && item.description) p.textContent = item.description;
+
+            const link = card.querySelector('a, button');
+            if (link && item.link_text) link.textContent = item.link_text;
+
+            // تحديث الرقم والوصف والشارة داخل الجزء الداكن من البطاقة
+            const spans = Array.from(card.querySelectorAll('span, div'));
+            const numEl = spans.find(el => el.children.length === 0 && (el.textContent.includes('130,000') || el.textContent.includes('220,000') || el.textContent.trim() === '3'));
+            if (numEl && item.number) {
+              numEl.textContent = item.number;
+              if (numEl.nextElementSibling && item.label) {
+                numEl.nextElementSibling.textContent = item.label;
+              }
+            }
+          });
+        }
+      }
+    }
+  } catch (error) {
+    console.error("Error updating page from CMS:", error);
+  }
 });
 </script>
 </body></html>
