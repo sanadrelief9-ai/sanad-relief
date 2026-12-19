@@ -1,0 +1,51 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: homepage
+    label: تعديل الصفحة الرئيسية
+    type: file
+    path: data.json
+    fields:
+      - name: hero
+        label: القسم الرئيسي (أعلى الصفحة)
+        type: object
+        fields:
+          - name: image
+            label: صورة الخلفية الرئيسية
+            type: image
+          - name: badge
+            label: الشريط العلوي الصغير
+            type: string
+          - name: title
+            label: العنوان الرئيسي الكبير
+            type: string
+          - name: subtitle
+            label: النص الوصفي
+            type: text
+      - name: updates
+        label: قسم تحديثات قطاع غزة (البطاقات الثلاث)
+        type: list
+        fields:
+          - name: tag
+            label: شارة البطاقة (مثل: إحصائية عاجلة)
+            type: string
+          - name: number
+            label: الرقم الكبير (مثل: 130,000+)
+            type: string
+          - name: label
+            label: وصف الرقم (مثل: خيمة متضررة)
+            type: string
+          - name: date_source
+            label: التاريخ والمصدر
+            type: string
+          - name: title
+            label: عنوان الخبر
+            type: string
+          - name: description
+            label: تفاصيل الخبر
+            type: text
+          - name: link_text
+            label: نص الرابط السفلي
+            type: string
